@@ -1,4 +1,4 @@
-import { Building2, CheckCircle2, Info } from 'lucide-react';
+import { Building2, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EXPERIENCES } from '../data/portfolioData';
 
@@ -11,14 +11,14 @@ export function ExperienceSection() {
             Professional Experience
           </p>
           <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl text-balance">
-            Corporate operations and policy compliance track record
+            Cybersecurity internship, Trust &amp; Safety, and corporate operations
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Process-driven roles focused on digital content accuracy, platform safety enforcement, and adherence to operational standards.
+            Practical exposure to cybercrime prevention with Amroha Police paired with process-driven Trust &amp; Safety and digital content roles at Teleperformance and Accenture.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {EXPERIENCES.map((exp, idx) => (
             <motion.article
               key={exp.id}
@@ -26,30 +26,35 @@ export function ExperienceSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 sm:p-7"
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span className="font-mono font-medium tabular-nums text-cyan-800">
                     {exp.period}
                   </span>
-                  <span>{exp.location}</span>
+                  <span>
+                    {exp.type} · {exp.location}
+                  </span>
                 </div>
 
-                <div className="mt-3 flex items-start gap-3">
+                <div className="mt-3.5 flex items-start gap-3">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700">
-                    <Building2 className="h-5 w-5" aria-hidden="true" />
+                    {exp.type === 'Internship' ? (
+                      <ShieldCheck className="h-5 w-5 text-cyan-700" aria-hidden="true" />
+                    ) : (
+                      <Building2 className="h-5 w-5" aria-hidden="true" />
+                    )}
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-slate-900">
+                    <h3 className="font-display text-lg font-bold leading-snug text-slate-900">
                       {exp.role}
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-slate-700">
                       {exp.company}
                       {exp.subOrganization ? (
-                        <span className="font-normal text-slate-500">
-                          {' '}
-                          ({exp.subOrganization})
+                        <span className="block text-xs font-normal text-slate-500">
+                          {exp.subOrganization}
                         </span>
                       ) : null}
                     </p>

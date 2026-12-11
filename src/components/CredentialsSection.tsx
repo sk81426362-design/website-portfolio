@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Award, CalendarClock, Info } from 'lucide-react';
+import { ArrowUpRight, Award, CalendarClock, FileCheck2, Info } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   CERTIFICATIONS,
@@ -10,9 +10,10 @@ import {
 
 const FILTERS: { id: CredentialCategory; label: string }[] = [
   { id: 'all', label: 'All Credentials' },
-  { id: 'grc', label: 'GRC & Risk' },
+  { id: 'grc', label: 'GRC & ISO 27001' },
   { id: 'cybersecurity', label: 'Cybersecurity' },
   { id: 'networking', label: 'Networking' },
+  { id: 'data', label: 'Data & Analytics' },
 ];
 
 export function CredentialsSection() {
@@ -35,10 +36,10 @@ export function CredentialsSection() {
               Credentials &amp; Training
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
-              Completed certifications, coursework &amp; upcoming examination
+              Completed certifications, training &amp; upcoming examination
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Verified foundational coursework and credentials across ISO/IEC 27001, AI risk, network fundamentals, and cybersecurity operations.
+              Verified credentials across ISO/IEC 27001:2022 Lead Implementation, GRC, AI security, networking, and data analytics—with original certificate PDFs attached where available.
             </p>
           </div>
 
@@ -88,7 +89,11 @@ export function CredentialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.3 }}
-              className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#141E33] p-5"
+              className={`flex flex-col justify-between rounded-xl border p-5 ${
+                cred.certificatePdfUrl
+                  ? 'border-cyan-500/35 bg-[#141E33]'
+                  : 'border-slate-800 bg-[#141E33]'
+              }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -106,6 +111,12 @@ export function CredentialsSection() {
                   {cred.issuer}
                 </p>
 
+                {cred.certificateId && (
+                  <p className="mt-2 font-mono text-[11px] text-slate-400 break-all">
+                    ID: {cred.certificateId}
+                  </p>
+                )}
+
                 {cred.details && (
                   <p className="mt-3 text-xs leading-relaxed text-slate-300">
                     {cred.details}
@@ -113,12 +124,32 @@ export function CredentialsSection() {
                 )}
               </div>
 
-              {cred.clarification && (
-                <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
-                  <span>{cred.clarification}</span>
-                </div>
-              )}
+              <div className="mt-4 space-y-3">
+                {cred.clarification && (
+                  <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
+                    <Info
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300"
+                      aria-hidden="true"
+                    />
+                    <span>{cred.clarification}</span>
+                  </div>
+                )}
+
+                {cred.certificatePdfUrl && (
+                  <div className="border-t border-slate-800 pt-3">
+                    <a
+                      href={cred.certificatePdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-200 whitespace-nowrap"
+                    >
+                      <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      View Certificate PDF
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+              </div>
             </motion.article>
           ))}
         </div>

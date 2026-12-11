@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, FileText, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Download, FileText, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import heroArchitectureImg from '../assets/images/hero_grc_architecture_1794730734442.jpg';
 import { HERO_ANCHORS, PROFILE_INFO } from '../data/portfolioData';
@@ -62,18 +62,27 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
 
               {/* Primary & Secondary Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={PROFILE_INFO.resumePdfUrl}
+                  download={PROFILE_INFO.resumeFileName}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download Resume
+                </a>
+
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-600 bg-slate-900/80 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:border-cyan-400/70 hover:bg-slate-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 cursor-pointer"
                 >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  View My Resume
+                  <FileText className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                  Preview Resume
                 </button>
 
                 <a
                   href="#contact"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-600 bg-slate-900/80 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:border-cyan-400/70 hover:bg-slate-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700 bg-transparent px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors duration-150 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
                   <Mail className="h-4 w-4 text-cyan-400" aria-hidden="true" />
                   Contact Me

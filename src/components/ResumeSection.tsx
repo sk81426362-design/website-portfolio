@@ -1,4 +1,4 @@
-import { ArrowUpRight, Eye, FileText, Info, Printer } from 'lucide-react';
+import { ArrowUpRight, Download, Eye, FileText } from 'lucide-react';
 import { PROFILE_INFO } from '../data/portfolioData';
 
 interface ResumeSectionProps {
@@ -20,49 +20,42 @@ export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
                 <span>Curriculum Vitae &amp; Resume</span>
               </div>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl text-balance">
-                Review or print formatted GRC &amp; Information Security resume
+                Download or inspect Suraj Kumar Gupta&apos;s official Resume PDF
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Inspect a clean, recruiter-ready summary covering corporate digital operations, ISO/IEC 27001:2022 training, Cisco Packet Tracer labs, LL.B. legal coursework, and upcoming ISC2 CC examination details.
+                Updated one-page resume covering ISO/IEC 27001:2022 Lead Implementer training, Amroha Police cybersecurity internship, Teleperformance &amp; Accenture experience, NIIT Cyber AI Prime internship, Tech Mahindra apprenticeship, and verified credentials.
               </p>
-
-              <div className="mt-4 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
-                <span>
-                  Static file <span className="font-mono text-slate-800">{PROFILE_INFO.resumeFileName}</span> is not bundled as a pre-uploaded binary in this workspace. Use the interactive preview to inspect or save a formatted PDF via your browser&apos;s Print to PDF function, or request the original PDF via email or LinkedIn.
-                </span>
-              </div>
+              <p className="mt-3 font-mono text-xs text-slate-500">
+                Document: {PROFILE_INFO.resumeFileName} · Updated December 2026
+              </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col shrink-0">
+              <a
+                href={PROFILE_INFO.resumePdfUrl}
+                download={PROFILE_INFO.resumeFileName}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0A1120] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
+              >
+                <Download className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                Download Resume PDF
+              </a>
+
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0A1120] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
-              >
-                <Eye className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-                View Formatted Resume
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onOpenResume();
-                  setTimeout(() => window.print(), 250);
-                }}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
               >
-                <Printer className="h-4 w-4 text-cyan-700" aria-hidden="true" />
-                Print / Save as PDF
+                <Eye className="h-4 w-4 text-cyan-700" aria-hidden="true" />
+                Preview Resume
               </button>
 
               <a
-                href={`mailto:${PROFILE_INFO.links.email}?subject=${encodeURIComponent(
-                  'Request for Resume PDF – Suraj Kumar Gupta'
-                )}`}
+                href={PROFILE_INFO.resumePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[40px] items-center justify-center gap-1.5 text-xs font-medium text-cyan-800 transition-colors hover:text-cyan-700 whitespace-nowrap shrink-0"
               >
-                Request original PDF via Email
+                Open PDF in new tab
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>

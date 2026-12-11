@@ -6,6 +6,7 @@ import {
   Copy,
   Mail,
   MapPin,
+  Phone,
   Send,
 } from 'lucide-react';
 import { PROFILE_INFO } from '../data/portfolioData';
@@ -44,8 +45,37 @@ export function ContactSection() {
         body: JSON.stringify({ name, email, organization, subject, message }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (response.status === 501 && data.useNetlifyForms) {
+          const encoded = new URLSearchParams({
+            'form-name': 'portfolio-contact',
+            name,
+            email,
+            organization,
+            subject,
+            message,
+          }).toString();
+
+          const netlifyRes = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: encoded,
+          });
+
+          if (netlifyRes.ok) {
+            setSubmittedNote(
+              'Your inquiry has been submitted via Netlify Forms. You may also email advocate.suraj.kumar.gupta01@gmail.com directly for urgent matters.'
+            );
+            setName('');
+            setEmail('');
+            setOrganization('');
+            setSubject('');
+            setMessage('');
+            return;
+          }
+        }
+
         setErrorMsg(
           data.error ||
             'Could not send inquiry automatically. Please use "Open in Email Client" below.'
@@ -55,7 +85,7 @@ export function ContactSection() {
 
       setSubmittedNote(
         data.note ||
-          'Inquiry recorded on the portfolio server. For direct inbox delivery, you can also send via your email client.'
+          'Inquiry recorded successfully. For direct inbox delivery, you can also send via your email client.'
       );
       setName('');
       setEmail('');
@@ -64,7 +94,7 @@ export function ContactSection() {
       setMessage('');
     } catch {
       setErrorMsg(
-        'Network error while submitting. Please contact Advocate.suraj.kumar.gupta01@gmail.com directly.'
+        'Network error while submitting. Please contact advocate.suraj.kumar.gupta01@gmail.com directly.'
       );
     } finally {
       setSubmitting(false);
@@ -137,8 +167,15 @@ export function ContactSection() {
                 </div>
               </div>
 
-              {/* Location & Profiles */}
+              {/* Phone, Location & Profiles */}
               <div className="rounded-xl border border-slate-800 bg-[#111A2E] p-4 space-y-3">
+                <a
+                  href={`tel:${PROFILE_INFO.links.phone.replace(/\s+/g, '')}`}
+                  className="flex items-center gap-2.5 text-sm font-medium text-slate-200 transition-colors hover:text-cyan-300"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
+                  <span className="font-mono tabular-nums">{PROFILE_INFO.links.phone}</span>
+                </a>
                 <div className="flex items-center gap-2.5 text-sm text-slate-200">
                   <MapPin className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
                   <span>{PROFILE_INFO.location}</span>
@@ -185,14 +222,18 @@ export function ContactSection() {
           {/* Right Server-Backed Inquiry Form */}
           <div className="lg:col-span-7">
             <form
+              name="portfolio-contact"
+              method="POST"
+              data-netlify="true"
               onSubmit={handleSubmit}
               className="rounded-xl border border-slate-800 bg-[#111A2E] p-6 sm:p-8"
             >
+              <input type="hidden" name="form-name" value="portfolio-contact" />
               <h3 className="font-display text-lg font-bold text-white">
                 Send an Inquiry
               </h3>
               <p className="mt-1 text-xs text-slate-400">
-                Submits directly to the portfolio server inquiry log, with an instant email client fallback.
+                Submits directly via the portfolio contact endpoint or Netlify Forms, with an instant email client fallback.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -205,6 +246,7 @@ export function ContactSection() {
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
                     required
                     minLength={2}
@@ -225,6 +267,7 @@ export function ContactSection() {
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
                     required
                     maxLength={160}
@@ -244,6 +287,7 @@ export function ContactSection() {
                   </label>
                   <input
                     id="contact-org"
+                    name="organization"
                     type="text"
                     maxLength={120}
                     value={organization}
@@ -262,6 +306,7 @@ export function ContactSection() {
                   </label>
                   <input
                     id="contact-subject"
+                    name="subject"
                     type="text"
                     required
                     minLength={3}
@@ -283,6 +328,7 @@ export function ContactSection() {
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
                   rows={4}
                   required
                   minLength={10}

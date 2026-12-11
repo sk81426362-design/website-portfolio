@@ -1,4 +1,4 @@
-import { Compass, GraduationCap, Info } from 'lucide-react';
+import { ArrowUpRight, Compass, FileCheck2, GraduationCap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EDUCATION, LEADERSHIP_PROGRAMS } from '../data/portfolioData';
 
@@ -16,7 +16,7 @@ export function EducationLeadershipSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4 }}
-            className="lg:col-span-6"
+            className="lg:col-span-5"
           >
             <div className="flex items-center gap-2.5">
               <GraduationCap className="h-5 w-5 text-cyan-700" aria-hidden="true" />
@@ -51,25 +51,25 @@ export function EducationLeadershipSection() {
             </div>
           </motion.div>
 
-          {/* Leadership & Professional Development Column */}
+          {/* Internships, Apprenticeship & Leadership Programs Column */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="lg:col-span-6"
+            className="lg:col-span-7"
           >
             <div className="flex items-center gap-2.5">
               <Compass className="h-5 w-5 text-cyan-700" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-wider text-cyan-700">
-                Leadership &amp; Professional Development
+                Internships, Apprenticeship &amp; Leadership Programs
               </p>
             </div>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900">
-              Structured Leadership &amp; Workplace Readiness
+              Completed Programs &amp; Verified Certificates
             </h2>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-7 grid grid-cols-1 gap-4">
               {LEADERSHIP_PROGRAMS.map((item) => (
                 <article
                   key={item.id}
@@ -79,12 +79,21 @@ export function EducationLeadershipSection() {
                     <span className="font-medium text-cyan-800">
                       {item.organization} · {item.role}
                     </span>
-                    <span className="font-mono tabular-nums">{item.year}</span>
+                    <span className="font-mono tabular-nums">{item.period}</span>
                   </div>
 
                   <h3 className="mt-2 font-display text-base font-bold text-slate-900">
                     {item.program}
                   </h3>
+
+                  <p className="mt-1.5 text-xs font-medium text-slate-600">
+                    {item.statusNote}
+                    {item.certificateId ? (
+                      <span className="ml-2 font-mono text-slate-500">
+                        · {item.certificateId}
+                      </span>
+                    ) : null}
+                  </p>
 
                   {item.focusAreas && item.focusAreas.length > 0 && (
                     <ul className="mt-3.5 grid grid-cols-1 gap-1.5 text-sm text-slate-600 sm:grid-cols-2">
@@ -101,21 +110,26 @@ export function EducationLeadershipSection() {
                   )}
 
                   {item.applicationNote && (
-                    <p className="mt-4 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-3.5 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600">
                       <span className="font-semibold text-slate-800">
-                        Applied Initiative:{' '}
+                        Applied Project:{' '}
                       </span>
                       {item.applicationNote}
                     </p>
                   )}
 
-                  {item.id === 'mckinsey-forward' && (
-                    <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-                      <Info
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700"
-                        aria-hidden="true"
-                      />
-                      <span>{item.statusNote}</span>
+                  {item.certificatePdfUrl && (
+                    <div className="mt-4 border-t border-slate-100 pt-3">
+                      <a
+                        href={item.certificatePdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-cyan-800 transition-colors hover:text-cyan-700 whitespace-nowrap"
+                      >
+                        <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        View Certificate PDF
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
                     </div>
                   )}
                 </article>

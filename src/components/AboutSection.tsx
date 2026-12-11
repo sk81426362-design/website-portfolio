@@ -5,21 +5,21 @@ import { ABOUT_PARAGRAPHS } from '../data/portfolioData';
 const PILLARS = [
   {
     icon: Scale,
-    title: 'Legal & Policy Literacy',
+    title: 'Legal & Regulatory Literacy',
     description:
-      'Academic grounding in Political Science (University of Delhi) and Law (LL.B., ongoing) supporting structured policy interpretation and regulatory awareness.',
+      'Academic grounding in Political Science (University of Delhi) and Law (LL.B., CCS University) supporting cyber law awareness, UK GDPR mapping, and audit-ready policy writing.',
   },
   {
     icon: BookOpen,
-    title: 'Corporate Operational Discipline',
+    title: 'Trust & Safety & Cyber Exposure',
     description:
-      'Hands-on experience executing quality assurance, operational guidelines, and platform policy compliance across Accenture and Teleperformance.',
+      'Hands-on Trust & Safety and digital operations across Teleperformance and Accenture, complemented by a Cybersecurity Internship at Amroha Police and Tech Mahindra apprenticeship.',
   },
   {
     icon: Shield,
-    title: 'GRC & ISMS Alignment',
+    title: 'ISO/IEC 27001:2022 Lead Implementation',
     description:
-      'Focused preparation in ISO/IEC 27001:2022, ISMS structures, IT risk management, security controls, and cybersecurity awareness.',
+      'Trained at ICDFA (ACTD Accredited) with completed end-to-end ISMS deliverables covering scope statements, CIA risk assessments, Statements of Applicability, CAPA, and PDCA roadmaps.',
   },
 ];
 
