@@ -76,6 +76,19 @@ export function ContactSection() {
           }
         }
 
+        if (response.status === 404 || response.status === 405) {
+          const directMailto = `mailto:${PROFILE_INFO.links.email}?subject=${encodeURIComponent(
+            subject
+          )}&body=${encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || 'Not specified'}\n\n${message}`
+          )}`;
+          window.location.href = directMailto;
+          setSubmittedNote(
+            'Opened your email app with your pre-filled message to advocate.suraj.kumar.gupta01@gmail.com (static hosting mode).'
+          );
+          return;
+        }
+
         setErrorMsg(
           data.error ||
             'Could not send inquiry automatically. Please use "Open in Email Client" below.'
